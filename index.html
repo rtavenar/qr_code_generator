@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Générateur de QR Code</title>
+  <!-- Librairie officielle qrcodejs -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 600px;
+      margin: 40px auto;
+      text-align: center;
+    }
+    input[type="text"] {
+      width: 80%;
+      padding: 10px;
+      font-size: 1em;
+    }
+    button {
+      margin-top: 10px;
+      padding: 10px 20px;
+      font-size: 1em;
+      cursor: pointer;
+    }
+    #qrcode {
+      margin-top: 20px;
+    }
+    a.download-link {
+      display: block;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Générateur de QR Code</h1>
+  <p>Entrez une URL et obtenez son QR code :</p>
+  <input type="text" id="url" placeholder="https://exemple.com">
+  <br>
+  <button id="generate">Générer</button>
+
+  <div id="qrcode"></div>
+  <a id="downloadLink" class="download-link" style="display:none;">Télécharger en PNG</a>
+
+  <script>
+    document.getElementById('generate').addEventListener('click', function() {
+      const url = document.getElementById('url').value.trim();
+      const container = document.getElementById('qrcode');
+      const downloadLink = document.getElementById('downloadLink');
+      
+      container.innerHTML = '';
+      downloadLink.style.display = 'none';
+
+      if (!url) {
+        alert('Veuillez entrer une URL.');
+        return;
+      }
+
+      // Génération du QR code
+      const qrcode = new QRCode(container, {
+        text: url,
+        width: 256,
+        height: 256,
+      });
+
+      // Attente du rendu du canvas pour générer le lien de téléchargement
+      setTimeout(() => {
+        const canvas = container.querySelector('canvas');
+        if (canvas) {
+          const pngUrl = canvas.toDataURL("image/png");
+          downloadLink.href = pngUrl;
+          downloadLink.download = "qrcode.png";
+          downloadLink.textContent = "Télécharger en PNG";
+          downloadLink.style.display = "block";
+        }
+      }, 300);
+    });
+  </script>
+</body>
+</html>
